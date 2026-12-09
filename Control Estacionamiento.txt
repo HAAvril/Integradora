@@ -1,0 +1,589 @@
+import java.util.Scanner;
+public class Estacionamiento {
+
+    static Scanner teclado = new Scanner(System.in);
+
+    public static void main(String[] args) {
+
+        int opcion;
+
+        do {
+
+            System.out.println("\n==============================");
+            System.out.println("   CONTROL DE ESTACIONAMIENTO");
+            System.out.println("==============================");
+            System.out.println("1. Registrar cliente");
+            System.out.println("2. Registrar vehiculo");
+            System.out.println("3. Mostrar vehiculos");
+            System.out.println("4. Mostrar espacios disponibles");
+            System.out.println("5. Eliminar cliente");
+            System.out.println("6. Registrar salida y cobrar");
+            System.out.println("7. Modificar cliente");
+            System.out.println("8. Salir");
+            System.out.println("==============================");
+
+            System.out.print("Seleccione una opcion: ");
+            opcion = teclado.nextInt();
+            teclado.nextLine();
+
+            switch (opcion) {
+
+                case 1:
+                    registrarCliente();
+                    break;
+
+                case 2:
+                    registrarVehiculo();
+                    break;
+
+                case 3:
+                    mostrarVehiculos();
+                    break;
+
+                case 4:
+                    mostrarEspacios();
+                    break;
+
+                case 5:
+                    eliminarCliente();
+                    break;
+
+                case 6:
+                    registrarSalida();
+                    break;
+
+                case 7:
+                    modificarCliente();
+                    break;
+
+                case 8:
+                    System.out.println("Gracias por utilizar el sistema.");
+                    break;
+
+                default:
+                    System.out.println("Opcion incorrecta.");
+                    break;
+            }
+
+        } while (opcion != 8);
+    }
+
+
+    public static void registrarCliente() {
+
+        if (Cliente.totalClientes >= 100) {
+            System.out.println("No hay espacio para mas clientes.");
+            return;
+        }
+
+        int i = Cliente.totalClientes;
+
+        System.out.println("\n--- REGISTRAR CLIENTE ---");
+
+        System.out.print("Nombre: ");
+        Cliente.nombres[i] = teclado.nextLine();
+
+        System.out.print("Apellidos: ");
+        Cliente.apellidos[i] = teclado.nextLine();
+
+        System.out.print("Telefono (10 digitos): ");
+        String telefono = teclado.nextLine();
+
+        while (telefono.length() != 10) {
+            System.out.println("El telefono debe tener 10 digitos.");
+            System.out.print("Telefono: ");
+            telefono = teclado.nextLine();
+        }
+
+        boolean repetido = false;
+
+        for (int j = 0; j < Cliente.totalClientes; j++) {
+            if (Cliente.telefonos[j].equals(telefono)) {
+                repetido = true;
+            }
+        }
+
+        while (repetido) {
+
+            System.out.println("Este telefono ya esta registrado.");
+            System.out.print("Ingrese otro telefono: ");
+            telefono = teclado.nextLine();
+
+            repetido = false;
+
+            for (int j = 0; j < Cliente.totalClientes; j++) {
+                if (Cliente.telefonos[j].equals(telefono)) {
+                    repetido = true;
+                }
+            }
+        }
+
+        Cliente.telefonos[i] = telefono;
+
+        System.out.print("Correo: ");
+        Cliente.correos[i] = teclado.nextLine();
+
+        System.out.print("Direccion: ");
+        Cliente.direcciones[i] = teclado.nextLine();
+
+        Cliente.totalClientes++;
+
+        System.out.println("Cliente registrado correctamente.");
+    }
+
+
+    public static int buscarCliente(String telefono) {
+
+        for (int i = 0; i < Cliente.totalClientes; i++) {
+
+            if (Cliente.telefonos[i].equals(telefono)) {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+
+    public static void registrarVehiculo() {
+
+        System.out.println("\n--- REGISTRAR VEHICULO ---");
+
+        int libres = 0;
+
+        for (int i = 0; i < 20; i++) {
+
+            if (vehiculo.placas[i] == null) {
+                libres++;
+            }
+        }
+
+        if (libres == 0) {
+            System.out.println("Estacionamiento lleno.");
+            return;
+        }
+
+        System.out.print("Placa del vehiculo: ");
+        String placa = teclado.nextLine();
+
+        // Validar placas repetidas
+        for (int i = 0; i < 20; i++) {
+
+            if (vehiculo.placas[i] != null &&
+                    vehiculo.placas[i].equalsIgnoreCase(placa)) {
+
+                System.out.println("Esta placa ya esta registrada.");
+                return;
+            }
+        }
+
+        System.out.print("Telefono del cliente: ");
+        String telefono = teclado.nextLine();
+
+        int cliente = buscarCliente(telefono);
+
+        if (cliente == -1) {
+            System.out.println("Primero debe registrar al cliente.");
+            return;
+        }
+
+        System.out.println("Tipo de vehiculo:");
+        System.out.println("1. Auto");
+        System.out.println("2. Camioneta");
+        System.out.print("Seleccione: ");
+
+        int tipo = teclado.nextInt();
+        teclado.nextLine();
+
+        String tipoVehiculo;
+
+        if (tipo == 1) {
+            tipoVehiculo = "Auto";
+        } else if (tipo == 2) {
+            tipoVehiculo = "Camioneta";
+        } else {
+            System.out.println("Tipo incorrecto.");
+            return;
+        }
+
+        System.out.print("Descripcion del vehiculo: ");
+        String descripcion = teclado.nextLine();
+
+
+        int hora;
+        int minuto;
+
+        do {
+
+            System.out.print("Hora de entrada (9 a 17): ");
+            hora = teclado.nextInt();
+
+            System.out.print("Minutos (0 a 59): ");
+            minuto = teclado.nextInt();
+
+            if (hora < 9 || hora > 17 ||
+                    minuto < 0 || minuto > 59) {
+
+                System.out.println("Horario no permitido.");
+            }
+
+        } while (hora < 9 || hora > 17 ||
+                minuto < 0 || minuto > 59);
+
+        teclado.nextLine();
+
+
+        System.out.println("\nAsignacion de espacio:");
+        System.out.println("1. Manual");
+        System.out.println("2. Aleatorio");
+        System.out.print("Seleccione: ");
+
+        int modo = teclado.nextInt();
+        teclado.nextLine();
+
+        int espacio = -1;
+
+        if (modo == 1) {
+
+            mostrarEspacios();
+
+            System.out.print("Seleccione espacio (1-20): ");
+            int numero = teclado.nextInt();
+            teclado.nextLine();
+
+            if (numero < 1 || numero > 20) {
+                System.out.println("Espacio incorrecto.");
+                return;
+            }
+
+            if (vehiculo.placas[numero - 1] != null) {
+                System.out.println("Ese espacio esta ocupado.");
+                return;
+            }
+
+            espacio = numero - 1;
+
+        } else if (modo == 2) {
+
+            int cantidad = 0;
+            int[] disponibles = new int[20];
+
+            for (int i = 0; i < 20; i++) {
+
+                if (vehiculo.placas[i] == null) {
+                    disponibles[cantidad] = i;
+                    cantidad++;
+                }
+            }
+
+            espacio = disponibles[(int)(Math.random() * cantidad)];
+
+        } else {
+
+            System.out.println("Opcion incorrecta.");
+            return;
+        }
+
+
+        vehiculo.placas[espacio] = placa;
+        vehiculo.tipos[espacio] = tipoVehiculo;
+        vehiculo.descripciones[espacio] = descripcion;
+        vehiculo.horasEntrada[espacio] = hora;
+        vehiculo.minutosEntrada[espacio] = minuto;
+        vehiculo.clienteVehiculo[espacio] = cliente;
+
+        System.out.println("\nVehiculo registrado correctamente.");
+        System.out.println("Espacio asignado: " + (espacio + 1));
+    }
+
+    public static void mostrarVehiculos() {
+
+        System.out.println("\n--- VEHICULOS ESTACIONADOS ---");
+
+        int contador = 0;
+
+        for (int i = 0; i < 20; i++) {
+
+            if (vehiculo.placas[i] != null) {
+
+                int c = vehiculo.clienteVehiculo[i];
+
+                System.out.println("\nEspacio: " + (i + 1));
+                System.out.println("Placa: " + vehiculo.placas[i]);
+                System.out.println("Tipo: " + vehiculo.tipos[i]);
+                System.out.println("Descripcion: " + vehiculo.descripciones[i]);
+
+                System.out.println("Entrada: " +
+                        vehiculo.horasEntrada[i] + ":" +
+                        (vehiculo.minutosEntrada[i] < 10 ? "0" : "") +
+                        vehiculo.minutosEntrada[i]);
+
+                System.out.println("Cliente: " +
+                        Cliente.nombres[c] + " " +
+                        Cliente.apellidos[c]);
+
+                contador++;
+            }
+        }
+
+        if (contador == 0) {
+            System.out.println("No hay vehiculos registrados.");
+        }
+    }
+
+
+    public static void mostrarEspacios() {
+
+        int ocupados = 0;
+
+        System.out.println("\n--- ESPACIOS DEL ESTACIONAMIENTO ---");
+
+        for (int i = 0; i < 20; i++) {
+
+            if (vehiculo.placas[i] == null) {
+
+                System.out.println("Espacio " + (i + 1) + ": LIBRE");
+
+            } else {
+
+                System.out.println("Espacio " + (i + 1) + ": OCUPADO");
+                ocupados++;
+            }
+        }
+
+        System.out.println("\nTotal de espacios: 20");
+        System.out.println("Ocupados: " + ocupados);
+        System.out.println("Disponibles: " + (20 - ocupados));
+    }
+
+
+    public static void eliminarCliente() {
+
+        System.out.println("\n--- ELIMINAR CLIENTE ---");
+
+        System.out.print("Telefono del cliente: ");
+        String telefono = teclado.nextLine();
+
+        int posicion = buscarCliente(telefono);
+
+        if (posicion == -1) {
+            System.out.println("Cliente no encontrado.");
+            return;
+        }
+
+        for (int i = 0; i < 20; i++) {
+
+            if (vehiculo.placas[i] != null && vehiculo.clienteVehiculo[i] == posicion) {
+
+                System.out.println(
+                        "No se puede eliminar porque tiene un vehiculo estacionado.");
+                return;
+            }
+        }
+
+
+        for (int i = posicion; i < Cliente.totalClientes - 1; i++) {
+
+            Cliente.nombres[i] = Cliente.nombres[i + 1];
+            Cliente.apellidos[i] = Cliente.apellidos[i + 1];
+            Cliente.telefonos[i] = Cliente.telefonos[i + 1];
+            Cliente.correos[i] = Cliente.correos[i + 1];
+            Cliente.direcciones[i] = Cliente.direcciones[i + 1];
+        }
+
+        Cliente.totalClientes--;
+
+
+        for (int i = 0; i < 20; i++) {
+
+            if (vehiculo.placas[i] != null && vehiculo.clienteVehiculo[i] > posicion) {
+
+                vehiculo.clienteVehiculo[i]--;
+            }
+        }
+
+        System.out.println("Cliente eliminado correctamente.");
+    }
+
+
+    public static void modificarCliente() {
+
+        System.out.println("\n--- MODIFICAR CLIENTE ---");
+
+        System.out.print("Telefono del cliente: ");
+        String telefono = teclado.nextLine();
+
+        int posicion = buscarCliente(telefono);
+
+        if (posicion == -1) {
+            System.out.println("Cliente no encontrado.");
+            return;
+        }
+
+        System.out.print("Nuevo nombre: ");
+        Cliente.nombres[posicion] = teclado.nextLine();
+
+        System.out.print("Nuevos apellidos: ");
+        Cliente.apellidos[posicion] = teclado.nextLine();
+
+        System.out.print("Nuevo telefono: ");
+        String nuevoTelefono = teclado.nextLine();
+
+        int repetido = buscarCliente(nuevoTelefono);
+
+        if (repetido != -1 && repetido != posicion) {
+            System.out.println("Ese telefono ya pertenece a otro cliente.");
+            return;
+        }
+
+        if (nuevoTelefono.length() != 10) {
+            System.out.println("Telefono no valido. No se guardaron los cambios.");
+            return;
+        }
+
+        Cliente.telefonos[posicion] = nuevoTelefono;
+
+        System.out.print("Nuevo correo: ");
+        Cliente.correos[posicion] = teclado.nextLine();
+
+        System.out.print("Nueva direccion: ");
+        Cliente.direcciones[posicion] = teclado.nextLine();
+
+        System.out.println("Datos modificados correctamente.");
+    }
+
+
+    public static void registrarSalida() {
+
+        System.out.println("\n--- REGISTRAR SALIDA ---");
+
+        System.out.print("Ingrese la placa: ");
+        String placa = teclado.nextLine();
+
+        int espacio = -1;
+
+
+        for (int i = 0; i < 20; i++) {
+
+            if (vehiculo.placas[i] != null &&
+                    vehiculo.placas[i].equalsIgnoreCase(placa)) {
+
+                espacio = i;
+                break;
+            }
+        }
+
+        if (espacio == -1) {
+            System.out.println("Vehiculo no encontrado.");
+            return;
+        }
+
+        int horaSalida;
+        int minutoSalida;
+
+        do {
+
+            System.out.print("Hora de salida (9 a 18): ");
+            horaSalida = teclado.nextInt();
+
+            System.out.print("Minutos (0 a 59): ");
+            minutoSalida = teclado.nextInt();
+
+            if (horaSalida < 9 || horaSalida > 18 ||
+                    minutoSalida < 0 || minutoSalida > 59 ||
+                    (horaSalida == 18 && minutoSalida > 0)) {
+
+                System.out.println("Horario no permitido.");
+            }
+
+        } while (horaSalida < 9 || horaSalida > 18 ||
+                minutoSalida < 0 || minutoSalida > 59 ||
+                (horaSalida == 18 && minutoSalida > 0));
+
+        teclado.nextLine();
+
+        int entrada = vehiculo.horasEntrada[espacio] * 60
+                + vehiculo.minutosEntrada[espacio];
+
+        int salida = horaSalida * 60 + minutoSalida;
+
+        if (salida <= entrada) {
+            System.out.println("La salida debe ser posterior a la entrada.");
+            return;
+        }
+
+
+        int tiempo = salida - entrada;
+
+
+        int horasCobro;
+
+        if (tiempo <= 15) {
+
+            horasCobro = 0;
+
+        } else {
+
+            horasCobro = (tiempo - 15 + 59) / 60;
+        }
+
+
+        int tarifa;
+
+        if (vehiculo.tipos[espacio].equals("Auto")) {
+
+            tarifa = 15;
+
+        } else {
+
+            tarifa = 20;
+        }
+
+        int total = horasCobro * tarifa;
+
+
+        System.out.println("\n========== RECIBO ==========");
+        System.out.println("Placa: " + vehiculo.placas[espacio]);
+        System.out.println("Tipo: " + vehiculo.tipos[espacio]);
+
+        System.out.println("Hora entrada: " +
+                vehiculo.horasEntrada[espacio] + ":" +
+                (vehiculo.minutosEntrada[espacio] < 10 ? "0" : "") +
+                vehiculo.minutosEntrada[espacio]);
+
+        System.out.println("Hora salida: " +
+                horaSalida + ":" +
+                (minutoSalida < 10 ? "0" : "") +
+                minutoSalida);
+
+        System.out.println("Minutos estacionados: " + tiempo);
+        System.out.println("Horas cobradas: " + horasCobro);
+        System.out.println("Precio por hora: $" + tarifa);
+        System.out.println("TOTAL A PAGAR: $" + total);
+
+        System.out.println("============================");
+
+        System.out.println("1. Confirmar pago y salida");
+        System.out.println("2. Cancelar");
+
+        System.out.print("Seleccione: ");
+        int opcion = teclado.nextInt();
+        teclado.nextLine();
+
+        if (opcion == 1) {
+
+            vehiculo.placas[espacio] = null;
+            vehiculo.tipos[espacio] = null;
+            vehiculo.descripciones[espacio] = null;
+
+            System.out.println("Pago registrado.");
+            System.out.println("Espacio liberado correctamente.");
+
+        } else {
+
+            System.out.println("Operacion cancelada.");
+        }
+    }
+}
+
+

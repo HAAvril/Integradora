@@ -1,0 +1,11 @@
+public class Cliente {
+
+    public static String[] nombres = new String[100];
+    public static String[] apellidos = new String[100];
+    public static String[] telefonos = new String[100];
+    public static String[] correos = new String[100];
+    public static String[] direcciones = new String[100];
+
+    public static int totalClientes = 0;
+
+}

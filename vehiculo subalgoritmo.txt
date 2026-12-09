@@ -1,0 +1,13 @@
+public class vehiculo {
+
+    public static String[] placas = new String[20];
+    public static String[] tipos = new String[20];
+    public static String[] descripciones = new String[20];
+
+    public static int[] horasEntrada = new int[20];
+    public static int[] minutosEntrada = new int[20];
+
+    
+    public static int[] clienteVehiculo = new int[20];
+
+}
